@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Онлайн-тесты · Введение в литературоведение</title>
+<style>@font-face{font-family:"PT Sans";font-weight:400;font-display:swap;src:url(../assets/PTSans-Regular.woff2) format("woff2")}
+@font-face{font-family:"PT Sans";font-weight:700;font-display:swap;src:url(../assets/PTSans-Bold.woff2) format("woff2")}
+@font-face{font-family:"PT Serif";font-weight:400;font-display:swap;src:url(../assets/PTSerif-Regular.woff2) format("woff2")}
+@font-face{font-family:"PT Serif";font-weight:700;font-display:swap;src:url(../assets/PTSerif-Bold.woff2) format("woff2")}
+
+:root{--paper:#f5f3ec;--white:#fffefa;--ink:#243e37;--text:#293b35;--muted:#68736a;--line:#d9ddd2;--green:#245c48;--light:#eaf0e7;--wine:#894a49;--rose:#fbefeb;--gold:#b18b4e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}button{font:inherit;cursor:pointer}button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}button:disabled{cursor:default;opacity:.4}[hidden]{display:none!important}.shell{max-width:1120px;margin:auto;padding:36px 40px 24px}.masthead{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding-bottom:23px}.brand{font-size:14px;letter-spacing:.015em;display:flex;align-items:center;gap:12px}.bookmark{display:grid;place-items:center;width:34px;height:42px;border:1px solid var(--ink);border-radius:2px 2px 12px 2px;font:25px Georgia,serif}.tag{font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}main{min-height:640px}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.13;color:var(--ink)}h1{font-size:clamp(36px,5.3vw,62px);letter-spacing:-.035em}h2{font-size:32px;letter-spacing:-.02em}h3{font-size:23px}.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:650;color:var(--green)}.lead{font-size:18px;line-height:1.7;color:var(--muted)}.intro{display:grid;grid-template-columns:1.5fr .8fr;gap:76px;padding:76px 0 60px;align-items:center}.intro h1{margin:18px 0 24px}.intro .lead{max-width:570px}.intro .actions{margin-top:32px}.intro-card{background:var(--ink);color:var(--paper);padding:34px 32px 30px;border-radius:4px;position:relative}.intro-card:before{content:"01";display:block;font:100px/.95 Georgia,serif;color:#b6c7ae;border-bottom:1px solid #597065;padding-bottom:28px;margin-bottom:26px}.intro-card h2{font-size:25px;color:var(--white);margin-bottom:16px}.intro-card p{color:#d5ded2;font-size:14px}.intro-card ul{padding:0;list-style:none;margin:22px 0 0}.intro-card li{display:flex;justify-content:space-between;gap:16px;border-top:1px solid #597065;padding:12px 0;font-size:14px}.intro-card li span{color:#d5ded2}.btn{border:1px solid transparent;border-radius:5px;padding:13px 22px;font-weight:600;font-size:14px;min-height:48px;display:inline-flex;gap:18px;align-items:center;justify-content:center}.primary{background:var(--green);color:white}.primary:hover{background:#194b39}.secondary{background:var(--white);color:var(--ink);border-color:var(--line)}.secondary:hover{background:var(--light)}.plain{background:transparent;color:var(--muted);padding:10px 6px;min-height:44px}.plain:hover{color:var(--ink)}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.note{font-size:13px;color:var(--muted);max-width:640px}.privacy{padding:20px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;gap:12px}.privacy .dot{color:var(--green);font-size:18px;line-height:1.3}.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:34px 0 25px}.quiz-layout{display:grid;grid-template-columns:220px 1fr;gap:38px;margin-bottom:42px}.sidebar{padding-top:14px}.sidebar h2{font:600 13px system-ui;letter-spacing:.02em;margin-bottom:17px}.question-nav{display:flex;flex-wrap:wrap;gap:9px}.nav-dot{width:38px;height:40px;border:1px solid var(--line);border-radius:5px;background:transparent;color:var(--muted);font-size:14px}.nav-dot.answered{background:var(--light);color:var(--green);border-color:#bacdb8}.nav-dot.current{background:var(--ink);color:var(--white);border-color:var(--ink)}.legend{font-size:12px;color:var(--muted);margin:16px 0 28px;line-height:1.8}.progress-track{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin:8px 0 24px}.progress-fill{height:100%;background:var(--green);width:0;transition:width .2s}.small{font-size:13px;color:var(--muted)}.question-card{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:34px 36px 30px}.question-card h2{margin:12px 0 26px;font-size:clamp(24px,3vw,32px);min-height:76px}.choices{display:grid;gap:11px}.choice{display:flex;align-items:center;gap:14px;text-align:left;width:100%;border:1px solid var(--line);background:var(--white);color:var(--text);border-radius:5px;padding:14px 17px;min-height:57px;line-height:1.4}.choice:hover{background:#f6f7f0;border-color:#a6b6a3}.choice[aria-checked=true]{background:var(--light);border-color:var(--green);box-shadow:inset 3px 0 var(--green)}.letter{width:25px;height:25px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:12px;flex:none}.choice[aria-checked=true] .letter{background:var(--green);color:white;border-color:var(--green)}.question-foot{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:27px;padding-top:23px;border-top:1px solid var(--line)}.result{padding:48px 0 44px}.result-top{display:grid;grid-template-columns:1fr 250px;gap:40px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:35px;margin-bottom:30px}.result h1{font-size:46px;margin:14px 0 17px}.result .lead{max-width:560px}.score-box{border:1px solid #bacdb8;background:var(--light);border-radius:6px;padding:25px;text-align:center}.score-number{font:72px/1 Georgia,serif;color:var(--green)}.score-number span{font-size:27px;color:var(--muted)}.score-percent{font-size:14px;color:var(--green);margin:10px 0}.result-actions{margin:22px 0}.review-title{font-size:25px;margin-bottom:18px}.review{border:1px solid var(--line);border-radius:5px;background:var(--white);margin-bottom:10px}.review summary{cursor:pointer;padding:18px 20px;font-size:15px;display:flex;gap:14px;align-items:start;list-style:none}.review summary::-webkit-details-marker{display:none}.review summary:after{content:"+";margin-left:auto;font-size:22px;line-height:1}.review[open] summary:after{content:"−"}.status{font-size:12px;border-radius:3px;padding:2px 7px;white-space:nowrap;background:var(--light);color:var(--green);min-width:68px;text-align:center}.status.wrong{background:var(--rose);color:var(--wine)}.review-body{padding:0 20px 20px 102px;font-size:14px}.review-body p+p{margin-top:8px}.answer-wrong{color:var(--wine)}.answer-right{color:var(--green)}.explanation{color:var(--muted)}footer{border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:12px}dialog{width:min(460px,calc(100% - 32px));border:1px solid var(--line);background:var(--white);border-radius:8px;padding:29px;color:var(--text);box-shadow:0 16px 80px #18332c30}dialog::backdrop{background:#1c302b66}dialog h2{font-size:28px;margin-bottom:16px}dialog p{font-size:15px;color:var(--muted);margin-bottom:24px}dialog .actions{justify-content:flex-end}noscript p{padding:30px;border:1px solid var(--wine);margin:30px 0}
+@media(max-width:760px){.shell{padding:22px 20px}.masthead{gap:12px;padding-bottom:18px}.brand{font-size:12px;max-width:235px}.tag{font-size:10px;white-space:nowrap}.bookmark{width:29px;height:34px;flex:none;font-size:21px}.intro{grid-template-columns:1fr;gap:36px;padding:42px 0 35px}.intro h1{font-size:43px}.intro-card{padding:26px}.intro-card:before{font-size:60px;padding-bottom:18px;margin-bottom:20px}.intro-card ul{margin-top:16px}.lead{font-size:16px}.quiz-top{padding:24px 0 18px}.quiz-layout{grid-template-columns:1fr;gap:18px}.sidebar{padding:0}.sidebar h2,.legend,.sidebar>.small:last-child{display:none}.sidebar .progress-track{margin:9px 0 0}.question-nav{margin-bottom:13px}.question-card{padding:24px 20px}.question-card h2{min-height:0;margin-bottom:24px;font-size:28px}.question-foot{flex-wrap:wrap}.question-foot .btn{padding:12px 16px}.result{padding-top:30px}.result-top{grid-template-columns:1fr;gap:25px}.result h1{font-size:38px}.score-box{display:flex;align-items:center;justify-content:center;gap:23px;text-align:left}.score-number{font-size:64px}.review summary{padding:17px 14px;gap:10px}.review-body{padding:0 15px 20px}.status{min-width:56px;font-size:11px;padding:3px 5px}footer{flex-direction:column;gap:6px}main{min-height:0}.privacy{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{display:none}}
+
+.intro-card:before{content:attr(data-num)}
+.question-card h2.long{font-size:clamp(20px,2.4vw,25px);line-height:1.25}
+.score-number{white-space:nowrap}
+html,body{max-width:100%;overflow-x:hidden}
+.intro>*,.quiz-layout>*,.result-top>*,.question-card,.choice>span:last-child{min-width:0}
+.choice,.review summary{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+h1,h2,h3{overflow-wrap:break-word;hyphens:manual;-webkit-hyphens:manual}
+@media(max-width:760px){.intro h1,.catalog h1{font-size:clamp(30px,9.2vw,43px)}.result h1{font-size:clamp(28px,8.5vw,38px)}.brand{max-width:none;min-width:0}.masthead{min-width:0}}
+@media(max-width:380px){.shell{padding:18px 16px}.tag{font-size:9px;letter-spacing:.06em}.intro-card:before{font-size:52px}}
+
+@media(max-width:760px){.score-number{font-size:52px}.score-number span{font-size:22px}}
+.catalog{padding:56px 0 40px}.catalog h1{margin:14px 0 18px}.catalog .lead{margin-bottom:28px}
+.cat-group{margin:26px 0 8px}.cat-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.cat-list a{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--text);background:var(--white);border:1px solid var(--line);border-radius:5px;padding:13px 16px;min-height:58px}
+.cat-list a:hover{border-color:#a6b6a3;background:#f6f7f0}.cat-num{font:22px Georgia,serif;color:var(--green);min-width:34px}
+@media(max-width:760px){.question-card h2.long{font-size:21px}.catalog{padding-top:30px}}
+/* Вид «как в книге» (Д30, 23.12): поверх base.css. Шрифты PT Serif и PT Sans, изумруд, гранат, золото; знак – звезда с гирихом, как на плашках тем. */
+:root{--paper:#fdfcf9;--white:#fff;--ink:#22302c;--text:#2a2c30;--muted:#646a70;--line:#e3e0d6;--green:#1f6b5e;--light:#e3efec;--wine:#8e3b4a;--rose:#f8ecee;--gold:#c9a86a;--card:#f5f1e7}
+body{font:17px/1.55 "PT Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--paper)}
+h1,h2,h3,.score-number,.cat-num{font-family:"PT Serif",Georgia,"Times New Roman",serif;letter-spacing:0}
+h1{font-weight:700;color:var(--green);letter-spacing:-.005em;line-height:1.16;font-size:clamp(30px,4.2vw,46px)}
+h2,h3{font-weight:700;color:var(--ink)}
+.shell{max-width:1060px;padding:22px 32px 24px;min-height:100vh;display:flex;flex-direction:column}main{min-height:0;flex:1}
+.masthead{padding-bottom:16px;border-bottom:1px solid var(--line);position:relative}.masthead:after{content:"";position:absolute;left:0;bottom:-1px;width:84px;height:3px;background:var(--gold)}
+.brand{font-size:15px;font-weight:700;color:var(--ink);text-decoration:none}.bookmark{width:34px;height:34px;border:0;border-radius:0}.bookmark svg{width:34px;height:34px;display:block}
+.tag{letter-spacing:.09em}.tag a{color:var(--green);text-decoration:none;font-weight:700}.tag a:hover{text-decoration:underline}
+.eyebrow{color:var(--wine);font-weight:700;letter-spacing:.09em}
+.intro{grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:56px;padding:34px 0 30px;align-items:center}
+.intro h1{margin:12px 0 0}.intro h1:after{content:"";display:block;width:84px;height:3px;background:var(--gold);margin:20px 0 18px}
+.intro .lead{font-size:18px;line-height:1.55;color:var(--text)}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0 30px;list-style:none;margin:26px 0 0;padding:0}.facts strong{display:block;font:700 22px/1.2 "PT Serif",Georgia,serif;color:var(--green)}.facts span{font-size:14px;color:var(--muted)}
+.intro .actions{margin-top:28px}
+.intro-card{padding:0;border-radius:10px;overflow:hidden;background:var(--green);aspect-ratio:4/5;box-shadow:0 10px 34px #1f3a3420}.intro-card:before{content:none!important}
+.intro-card .kartina{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.intro-card .znak{position:absolute;left:0;bottom:0;width:100%;display:flex;align-items:stretch;background:#fffffff5}.intro-card .znak svg{width:104px;height:104px;flex:none;display:block}
+.intro-card .znak p{padding:0 18px;border-left:3px solid var(--gold);display:flex;flex-direction:column;justify-content:center;color:var(--text);font-size:14px;line-height:1.4}.intro-card .znak b{color:var(--green);font:700 17px/1.25 "PT Serif",Georgia,serif}
+.intro-card.uzor{aspect-ratio:1/1}.intro-card.uzor>svg{position:absolute;inset:0;width:100%;height:100%}
+.btn{border-radius:8px;font-size:16px;font-weight:700;padding:12px 24px}.primary:hover{background:#174f45}.secondary:hover{background:var(--light)}
+.quiz-top{padding:22px 0 12px}.quiz-layout{display:block;max-width:760px;margin:0 auto 34px}.quiz-top,.quiz-top+*{max-width:760px;margin-left:auto;margin-right:auto}
+.sidebar{padding:0}.sidebar h2,.legend,#max-note{display:none}
+.question-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(38px,1fr));gap:7px}.nav-dot{width:auto;height:38px;border-radius:8px;font-weight:700;background:var(--white)}
+.nav-dot.answered{background:var(--light);color:var(--green);border-color:#a9cbc3}.nav-dot.current{background:var(--green);border-color:var(--green);color:#fff}
+#progress-label{margin-top:10px;font-size:14px}.progress-track{height:5px;margin:6px 0 16px;background:#ece8dc}.progress-fill{background:var(--gold)}
+.question-card{border-radius:12px;padding:28px 32px 26px;box-shadow:0 6px 26px #1f3a3414;border-top:4px solid var(--green)}
+.question-card h2{font-size:clamp(21px,2.5vw,26px);line-height:1.32;min-height:0;margin:8px 0 20px}.question-card h2.long{font-size:clamp(19px,2.1vw,22px)}
+.choices{gap:10px}.choice{border-radius:9px;font-size:17px;padding:12px 16px;min-height:56px;transition:background .12s,border-color .12s}.choice:hover{background:#f5faf8;border-color:#8fbab0}
+.choice[aria-checked=true]{background:var(--light);box-shadow:inset 0 0 0 1px var(--green)}.letter{width:30px;height:30px;font-size:15px;font-weight:700;color:var(--green);border-color:#b9d2cc}
+.question-foot{margin-top:22px;padding-top:18px}
+.result{padding:30px 0;max-width:820px;margin:0 auto;width:100%}.result-top{grid-template-columns:200px 1fr;gap:34px;padding-bottom:26px;margin-bottom:22px}.result h1{font-size:clamp(27px,3.6vw,38px);margin:8px 0 12px}
+.score-box{order:-1;border:0;background:none;padding:0;position:relative;width:190px;height:190px;margin:auto;display:grid;place-content:center;text-align:center;border-radius:50%;background:radial-gradient(closest-side,var(--paper) 80%,transparent 81%),conic-gradient(var(--green) calc(var(--p,0)*1%),#ece8dc 0)}
+.score-number{font-size:46px;font-weight:700;color:var(--green)}.score-number span{font-size:21px;font-weight:400}.score-percent{margin:4px 0 0;font-size:15px}.score-box .small{display:none}
+.filter{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0 0 16px}.filter button{border:0;background:var(--white);padding:9px 16px;font-size:15px;color:var(--muted);min-height:42px}.filter button[aria-pressed=true]{background:var(--light);color:var(--green);font-weight:700}
+.review{border-radius:9px;border-left:4px solid var(--green)}.review.bad{border-left-color:var(--wine)}.review summary{font-size:16px;padding:14px 18px}.status{font-size:13px;font-weight:700;border-radius:5px;min-width:76px}.review-body{font-size:16px;padding:0 20px 18px 112px}
+.explanation{color:var(--text);background:var(--card);border-radius:7px;padding:10px 14px}.privacy{font-size:14px;padding:14px 0}.note{font-size:14px}footer{font-size:13px;padding-top:14px}
+.catalog{padding:34px 0}.catalog h1:after{content:"";display:block;width:84px;height:3px;background:var(--gold);margin-top:18px}.cat-group{font-size:23px;margin:30px 0 14px}
+.cat-list{gap:12px}.cat-list a{border-radius:9px;padding:10px 16px 10px 10px;line-height:1.35}.cat-list a:hover{background:var(--light);border-color:#8fbab0}.cat-num{width:46px;height:46px;min-width:46px}.cat-num svg{width:46px;height:46px;display:block}
+@media(max-width:760px){.shell{padding:14px 16px 18px}.brand{font-size:14px}.intro{gap:22px;padding:18px 0 20px;grid-template-columns:1fr}.intro-card{order:-1;aspect-ratio:16/11}.intro-card.uzor{display:none}.intro-card .znak svg{width:76px;height:76px}.intro-card .kartina{object-position:50% 30%}.facts{gap:0 20px}.facts strong{font-size:20px}.facts span{font-size:13px}
+.question-card{padding:20px 16px 18px}.question-nav{grid-template-columns:repeat(10,1fr);gap:5px}.nav-dot{height:34px;font-size:13px;border-radius:6px;padding:0}.result-top{grid-template-columns:1fr;gap:18px;text-align:center}.result .lead{margin:auto}.score-box{width:160px;height:160px;display:grid}.score-number{font-size:40px}.result-actions{justify-content:center}.review-body{padding:0 14px 16px}.review summary{padding:13px 12px}.status{min-width:62px}.quiz-top{padding:14px 0 10px}.question-foot .btn{flex:1}}
+@media(max-width:760px){.question-nav.many{grid-template-columns:repeat(8,1fr)}}
+@media(max-width:760px){.sidebar .progress-track{margin:6px 0 16px}.score-percent{font-size:14px;margin-top:0}.score-box{align-content:center}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="masthead"><div class="brand"><span class="bookmark" id="mark" aria-hidden="true"></span><span>Введение в литературоведение</span></div><span class="tag" id="tag">Самопроверка</span></header>
+<noscript><p>Для работы теста включите JavaScript в браузере.</p></noscript>
+<main>
+<section id="catalog" class="catalog" hidden aria-labelledby="cat-title"><p class="eyebrow">Онлайн-тесты к учебнику</p><h1 id="cat-title" tabindex="-1">Самопроверка</h1><p class="lead">Выберите тест. Для каждой темы, контрольной точки и итогового контроля – свой набор вопросов, которых нет в печатных тестах учебника.</p><div id="cat-body"></div></section>
+<section id="intro" class="intro" aria-labelledby="intro-title">
+<aside id="intro-card" class="intro-card" aria-hidden="true"></aside>
+<div><p id="kicker" class="eyebrow"></p><h1 id="intro-title" tabindex="-1"></h1><p id="lead" class="lead"></p>
+<ul class="facts"><li><strong id="count"></strong><span>вопросов</span></li><li><strong>1 балл</strong><span>за верный ответ</span></li><li><strong>без спешки</strong><span>время не ограничено</span></li></ul>
+<div class="actions"><button id="start" class="btn primary">Начать тест <span aria-hidden="true">→</span></button></div><p class="note" style="margin-top:16px">Выбирайте один ответ. До конца теста можно вернуться к любому вопросу. После теста – разбор ответов со страницами учебника.</p></div>
+</section>
+<section id="quiz" hidden aria-label="Вопросы теста">
+<div class="quiz-top"><p id="kicker2" class="eyebrow"></p><button id="exit-quiz" class="btn plain">Выйти</button></div>
+<div class="quiz-layout"><aside class="sidebar"><h2>Ваши вопросы</h2><nav id="question-nav" class="question-nav" aria-label="Перейти к вопросу"></nav><p class="legend"></p><p id="progress-label" class="small" aria-live="polite"></p><div class="progress-track" role="progressbar" aria-label="Выбрано ответов" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div id="progress-fill" class="progress-fill"></div></div><p id="max-note" class="small"></p></aside>
+<div class="question-card"><p id="question-counter" class="eyebrow"></p><h2 id="question-title" tabindex="-1"></h2><div id="choices" class="choices" role="radiogroup" aria-labelledby="question-title"></div><div class="question-foot"><button id="prev" class="btn secondary">← Назад</button><button id="next" class="btn primary">Далее →</button></div></div></div>
+</section>
+<section id="result" class="result" hidden aria-labelledby="result-title"></section>
+<div class="privacy"><span class="dot" aria-hidden="true">○</span><p>Ответы и баллы не сохраняются и не отправляются. При выходе из теста, перезагрузке или закрытии страницы попытка сбрасывается.</p></div>
+</main>
+<footer><span id="foot-left"></span><span id="foot-right"></span></footer>
+</div>
+<dialog id="confirm"><h2 id="confirm-title"></h2><p id="confirm-message"></p><div class="actions"><button id="cancel-confirm" class="btn secondary">Продолжить тест</button><button id="accept-confirm" class="btn primary"></button></div></dialog>
+<script>
+(() => {
+'use strict';
+const TESTS={"08": {"id": "08", "num": "08", "kicker": "Тема 8 · онлайн-тест", "title": "Персонаж и система персонажей", "subtitle": "", "lead": "Проверьте, как вы понимаете систему персонажей, средства создания образа и психологизм.", "label": "Тема 8 · Персонаж и система персонажей", "znak": "8", "kratko": "Тема 8", "img": "08.jpg", "pages": "143-160", "ref": "к теме, с. 143-160", "questions": [{"text": "Все действующие лица произведения и отношения между ними – это", "options": ["система персонажей", "хронотоп", "фабула", "композиция"], "correct": 0, "explain": "Система персонажей – все действующие лица и отношения между ними: родство, дружба, вражда, сходство, контраст, зависимость.", "page": "145"}, {"text": "Персонаж, который повторяет черты, судьбу или идею героя, часто в сниженном, искажённом виде, –", "options": ["антипод", "двойник", "прототип", "резонёр"], "correct": 1, "explain": "Двойник показывает, куда ведёт путь героя; антипод противоположен герою по взглядам, положению, характеру.", "page": "146"}, {"text": "Верно ли, что у каждого героя есть двойник и антипод?", "options": ["да, это закон системы персонажей", "нет: они есть не в каждом произведении", "да, но только в романе", "нет: они бывают только в драме"], "correct": 1, "explain": "Двойник и антипод есть не в каждом произведении; общее прошлое ещё не делает персонажей двойниками (толстый и тонкий).", "page": "146-147"}, {"text": "Дворецкий Гаврила и лакей Степан в системе персонажей «Муму» –", "options": ["двойники Герасима", "внесценические персонажи", "исполнители чужой воли", "антиподы барыни"], "correct": 2, "explain": "Между барыней и Герасимом – исполнители: Гаврила передаёт приказ, Степан уносит Муму; систему «Муму» держит зависимость.", "page": "158"}, {"text": "Кто в «Муму» говорит о Герасиме: «Уж коли он обещает, это наверное»?", "options": ["Гаврила", "Степан", "Татьяна", "барыня"], "correct": 1, "explain": "Это слова лакея Степана после того, как Герасим знаками пообещал сам «уничтожить» Муму.", "page": "157"}, {"text": "Герой раскрывается через оценки и отношения других персонажей – это", "options": ["взаимораскрытие", "самораскрытие", "авторская характеристика", "портрет"], "correct": 0, "explain": "Взаимораскрытие – герой в оценках и отношениях других: о дуэли с Сильвио граф говорит: «он был, право, ужасен».", "page": "149"}, {"text": "Черты, свойственные многим людям определённой среды и эпохи, – это", "options": ["индивидуальное", "психологизм", "типическое", "портрет"], "correct": 2, "explain": "Типично положение Вырина – «сущий мученик четырнадцатого класса»; индивидуальны его любовь к дочери и поступок с деньгами Минского.", "page": "149"}, {"text": "Офицеры полка в «Выстреле» судят о Сильвио как один человек – «мы». Это образ", "options": ["внесценический", "типический", "вечный", "собирательный"], "correct": 3, "explain": "Собирательный образ изображает группу людей как целое: «Мы полагали, что на совести его лежала какая-нибудь несчастная жертва…».", "page": "149"}, {"text": "Герасим «глядел, глядел да как засмеётся вдруг» и всю ночь возился со щенком. О радости говорят смех и поступки. Это психологизм", "options": ["косвенный", "прямой", "речевой", "портретный"], "correct": 0, "explain": "При косвенном психологизме о чувстве говорят жест, поступок, деталь, а вывод делает читатель.", "page": "150, 157"}, {"text": "По реплике Гаврилы «Отчего же не женить-с! Можно-с» мы судим о его угодливости. Это", "options": ["портрет", "внутренний монолог", "авторская характеристика", "речевая характеристика"], "correct": 3, "explain": "Речевая характеристика – особенности речи персонажа, по которым читатель судит о его характере и положении.", "page": "148, 156"}]}};
+const GROUPS=[["Темы", ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15"]], ["Контрольные точки и итоговый контроль", ["kt1", "kt2", "kt3", "kt4", "ik"]]];
+const TEST_ID="08";
+const BASE_URL="";
+const LINK=i=>BASE_URL+'?t='+encodeURIComponent(i);
+const IMG="../assets/img/";
+const CATALOG="../";
+
+const star8=(cx,cy,R,r0)=>{let p='';for(let i=0;i<16;i++){const r=i%2?R*Math.SQRT1_2/Math.cos(Math.PI/8):R,a=(r0||0)+i*Math.PI/8;p+=(cx+r*Math.cos(a)).toFixed(2)+','+(cy+r*Math.sin(a)).toFixed(2)+' ';}return p;};
+let zn=0;
+const girih=(w,h,cx,cy,R)=>{let b='';const s=2*R;for(let i=-Math.ceil(cx/s)-1;i<=Math.ceil((w-cx)/s)+1;i++)for(let j=-Math.ceil(cy/s)-1;j<=Math.ceil((h-cy)/s)+1;j++){const a=cx+i*s,c=cy+j*s;b+=`<polygon points="${star8(a,c,R)}"/><polygon points="${star8(a,c,R*.62)}"/><polygon points="${star8(a+R,c+R,R*.24)}" fill="#c9a86a"/>`;}return `<g fill="none" stroke="#c9a86a" stroke-width="${(R*.055).toFixed(2)}" opacity=".7">${b}</g>`;};
+const STAR=t=>{t=t||'';const id='zz'+(zn++),z=t.length<2?27:t.length<3?23:18;return `<svg viewBox="0 0 80 80" aria-hidden="true"><clipPath id="${id}"><rect width="80" height="80"/></clipPath><g clip-path="url(#${id})"><rect width="80" height="80" fill="#1f6b5e"/>${girih(80,80,40,40,11)}</g><polygon points="${star8(40,40,34)}" fill="#1f6b5e"/><polygon points="${star8(40,40,32)}" fill="#fff"/><polygon points="${star8(40,40,29)}" fill="none" stroke="#c9a86a" stroke-width="1"/>${t?`<text x="40" y="${40+z*.35}" font-family="'PT Serif',Georgia,serif" font-weight="700" font-size="${z}" fill="#1f6b5e" text-anchor="middle">${t}</text>`:`<polygon points="${star8(40,40,12)}" fill="#c9a86a"/>`}</svg>`;};
+
+const UZOR=t=>`<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="400" fill="#1f6b5e"/>${girih(400,400,200,200,28)}<polygon points="${star8(200,200,118)}" fill="#1f6b5e"/><polygon points="${star8(200,200,111)}" fill="#fff"/><polygon points="${star8(200,200,101)}" fill="none" stroke="#c9a86a" stroke-width="2.4"/><text x="200" y="${t.length>2?226:234}" font-family="'PT Serif',Georgia,serif" font-weight="700" font-size="${t.length<2?104:t.length<3?92:70}" fill="#1f6b5e" text-anchor="middle">${t}</text></svg>`;
+
+const $=id=>document.getElementById(id);
+function el(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;}
+const T=TESTS[TEST_ID];
+$('mark').innerHTML=STAR('');
+if(CATALOG&&T){const a=el('a','','Все тесты');a.href=CATALOG;a.target='_top';$('tag').replaceChildren(a);}
+if(!T){
+ for(const id of ['intro','quiz','result'])$(id).hidden=true;
+ $('catalog').hidden=false;document.title='Онлайн-тесты · Введение в литературоведение';
+ $('foot-left').textContent='Введение в литературоведение';$('foot-right').textContent='Онлайн-тесты к учебнику';
+ for(const [name,ids] of GROUPS){const avail=ids.filter(i=>TESTS[i]);if(!avail.length)continue;const h=el('h2','cat-group',name);const ul=el('ul','cat-list');
+  for(const i of avail){const t=TESTS[i];const li=el('li');const a=el('a');a.href=LINK(i);a.target='_top';const cn=el('span','cat-num');cn.innerHTML=STAR(t.znak);a.append(cn,el('span','',t.title+(t.subtitle?' · '+t.subtitle:'')));li.append(a);ul.append(li);}
+  $('cat-body').append(h,ul);}
+ return;
+}
+const questions=T.questions;
+document.title=T.label;
+$('kicker').textContent=T.kicker;$('kicker2').textContent=T.label;
+$('intro-title').textContent=T.title;
+if(T.subtitle){$('intro-title').append(el('br'),el('span','',T.subtitle));$('intro-title').lastChild.style.fontSize='.55em';}
+$('lead').textContent=T.lead;{const c=$('intro-card');if(T.img&&IMG){const im=el('img','kartina');im.src=IMG+T.img;im.alt='';const z=el('div','znak');z.innerHTML=STAR(T.znak);const p=el('p');p.append(el('b','',T.kratko),el('span','',T.ref.replace(/^к /,'К ')));z.append(p);c.append(im,z);}else{c.classList.add('uzor');c.innerHTML=UZOR(T.znak);}}$('count').textContent=String(questions.length);
+$('max-note').append('Каждый верный ответ – 1 балл.');
+document.querySelector('[role="progressbar"]').setAttribute('aria-valuemax',String(questions.length));
+$('foot-left').textContent=T.label;$('foot-right').textContent=`${questions.length} вопросов · ${T.ref}`;
+const letters=['а','б','в','г'];
+let answers=questions.map(()=>null),current=0,stage='intro',pending=null;
+function switchView(view){for(const id of ['intro','quiz','result'])$(id).hidden=id!==view;stage=view;}
+function focusTitle(id){$(id).focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});}
+function reset(moveFocus=true){
+ answers.fill(null);current=0;pending=null;
+ if($('confirm').open)$('confirm').close();
+ $('result').replaceChildren();$('choices').replaceChildren();$('question-nav').replaceChildren();
+ $('question-title').textContent='';$('question-counter').textContent='';$('progress-label').textContent='';
+ $('progress-fill').style.width='0%';document.querySelector('[role="progressbar"]').setAttribute('aria-valuenow','0');
+ $('confirm-title').textContent='';$('confirm-message').textContent='';switchView('intro');
+ if(moveFocus)focusTitle('intro-title');
+}
+function renderQuestion(moveFocus=true){
+ const q=questions[current];$('question-counter').textContent=`Вопрос ${current+1} из ${questions.length}`;$('question-title').textContent=q.text;$('question-title').classList.toggle('long',q.text.length>95);
+ $('choices').replaceChildren();
+ q.options.forEach((option,i)=>{
+  const b=el('button','choice');b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-checked',String(answers[current]===i));b.tabIndex=answers[current]===i||(answers[current]===null&&i===0)?0:-1;
+  const letter=el('span','letter',letters[i]);letter.setAttribute('aria-hidden','true');b.append(letter,el('span','',option));
+  b.addEventListener('click',()=>select(i));
+  b.addEventListener('keydown',e=>{let target=null;if(['ArrowRight','ArrowDown'].includes(e.key))target=(i+1)%q.options.length;if(['ArrowLeft','ArrowUp'].includes(e.key))target=(i+q.options.length-1)%q.options.length;if(e.key==='Home')target=0;if(e.key==='End')target=q.options.length-1;if(target!==null){e.preventDefault();select(target);$('choices').children[target].focus();}});
+  $('choices').append(b);
+ });
+ renderProgress();$('prev').disabled=current===0;$('next').textContent=current===questions.length-1?'Завершить тест':'Далее →';
+ if(moveFocus)focusTitle('question-title');
+}
+function renderProgress(){
+ const count=answers.filter(a=>a!==null).length;
+ $('progress-label').textContent=`Выбрано ответов: ${count} из ${questions.length}`;$('progress-fill').style.width=`${count/questions.length*100}%`;
+ document.querySelector('[role="progressbar"]').setAttribute('aria-valuenow',String(count));$('question-nav').replaceChildren();$('question-nav').classList.toggle('many',questions.length>10);
+ questions.forEach((q,i)=>{const b=el('button','nav-dot',String(i+1));b.type='button';if(answers[i]!==null)b.classList.add('answered');if(i===current){b.classList.add('current');b.setAttribute('aria-current','step');}b.setAttribute('aria-label',`Вопрос ${i+1}${answers[i]!==null?', ответ выбран':', без ответа'}`);b.addEventListener('click',()=>{current=i;renderQuestion();});$('question-nav').append(b);});
+}
+function select(i){if(stage!=='quiz')return;answers[current]=i;[...$('choices').children].forEach((b,n)=>{b.setAttribute('aria-checked',String(n===i));b.tabIndex=n===i?0:-1;});renderProgress();}
+function ask(title,message,accept,action){$('confirm-title').textContent=title;$('confirm-message').textContent=message;$('accept-confirm').textContent=accept;pending=action;$('confirm').showModal();$('cancel-confirm').focus();}
+function finish(){
+ const score=answers.reduce((n,a,i)=>n+(a===questions[i].correct?1:0),0),percent=Math.round(score/questions.length*100);
+ const root=$('result');root.replaceChildren();const top=el('div','result-top'),left=el('div');left.append(el('p','eyebrow','Самопроверка завершена'));
+ const title=el('h1','',score===questions.length?'Отличный результат':'Результат вашей попытки');title.id='result-title';title.tabIndex=-1;left.append(title,el('p','lead',score===questions.length?'Все ответы верны. Основные понятия темы освоены.':'Посмотрите разбор ответов и вернитесь к понятиям, которые вызвали затруднения.'));
+ const box=el('div','score-box');const number=el('div','score-number',String(score)+' ');number.id='score';number.append(el('span','',`/ ${questions.length}`));const scoreText=el('div');scoreText.append(el('p','score-percent',`${percent}% верных ответов`),el('p','small','1 верный ответ = 1 балл'));box.append(number,scoreText);box.style.setProperty('--p',percent);top.append(left,box);root.append(top);
+ const actions=el('div','actions result-actions');const retry=el('button','btn primary','Пройти ещё раз'),exit=el('button','btn secondary','Выйти из теста');retry.addEventListener('click',()=>{reset(false);start();});exit.addEventListener('click',()=>reset());actions.append(retry,exit);root.append(actions,el('p','note','Результат виден только сейчас. После выхода он исчезнет.'));
+ const heading=el('h2','review-title','Разбор ответов');heading.style.marginTop='26px';root.append(heading);
+ if(score<questions.length){const f=el('div','filter');f.setAttribute('role','group');f.setAttribute('aria-label','Какие ответы показать');const set=only=>{[...f.children].forEach((b,n)=>b.setAttribute('aria-pressed',String((n===1)===only)));root.querySelectorAll('.review').forEach(r=>{r.hidden=only&&!r.classList.contains('bad');});};
+  for(const [t,only] of [['Все ответы',false],['Только ошибки',true]]){const b=el('button','',t);b.type='button';b.addEventListener('click',()=>set(only));f.append(b);}f.children[0].setAttribute('aria-pressed','true');f.children[1].setAttribute('aria-pressed','false');root.append(f);}
+ questions.forEach((q,i)=>{
+  const correct=answers[i]===q.correct,detail=el('details',correct?'review':'review bad'),summary=el('summary');
+  summary.append(el('span',correct?'status':'status wrong',correct?'Верно':answers[i]===null?'Пропуск':'Ошибка'),el('span','',`${i+1}. ${q.text}`));
+  const body=el('div','review-body');body.append(el('p',correct?'answer-right':'answer-wrong',`Ваш ответ: ${answers[i]===null?'не выбран':q.options[answers[i]]}.`));
+  if(!correct)body.append(el('p','answer-right',`Верный ответ: ${q.options[q.correct]}.`));body.append(el('p','explanation',q.explain+' Учебник, с. '+q.page+'.'));detail.append(summary,body);root.append(detail);
+ });switchView('result');focusTitle('result-title');
+}
+function start(){switchView('quiz');renderQuestion();}
+$('start').addEventListener('click',start);
+$('prev').addEventListener('click',()=>{if(current>0){current--;renderQuestion();}});
+$('next').addEventListener('click',()=>{if(current<questions.length-1){current++;renderQuestion();return;}const remaining=answers.filter(a=>a===null).length;if(remaining)ask('Завершить без всех ответов?',`Без ответа: ${remaining} из ${questions.length}. Эти вопросы принесут 0 баллов.`,'Показать результат',finish);else finish();});
+$('exit-quiz').addEventListener('click',()=>ask('Выйти из теста?','Текущие ответы будут очищены. Новая попытка начнётся с первого вопроса.','Выйти и очистить',()=>reset()));
+$('cancel-confirm').addEventListener('click',()=>{pending=null;$('confirm').close();});
+$('confirm').addEventListener('cancel',()=>{pending=null;});
+$('accept-confirm').addEventListener('click',()=>{const action=pending;pending=null;$('confirm').close();if(action)action();});
+// Clear the live document before a possible back/forward-cache snapshot.
+window.addEventListener('pagehide',()=>reset(false));
+window.addEventListener('pageshow',()=>reset(false));
+reset(false);
+})();
+</script>
+</body>
+</html>
