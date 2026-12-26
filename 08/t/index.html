@@ -14,9 +14,15 @@ h2{display:flex;align-items:center;gap:12px;font:700 23px/1.2 "PT Serif",Georgia
 .r>span{flex:1}.r em{display:block;font-style:normal;font-size:16px;color:#646a70}.r b{font:700 20px/1.22 "PT Serif",Georgia,serif;color:#22302c}.r i{font-style:normal;font-size:16px;color:#646a70;white-space:nowrap}
 .k{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;background:#e3efec}.k svg{width:22px;height:22px}.k.z{background:#1f6b5e}
 .r.igraet{background:#e3efec}.r audio{display:none}
+/* виды (27.12): oblozhki – в строке маленькая обложка файла; veer – обложки веером сверху; akvarel – акварель первого текста; svetlyj – без картинки */
+.ob{width:56px;height:79px;flex:none;border-radius:4px;display:block;box-shadow:0 2px 7px #1f3a3440}
+.v{background:#1f6b5e;height:236px;position:relative;overflow:hidden}.v>svg{position:absolute;inset:0;width:100%;height:100%}.v div{position:absolute;left:0;right:0;top:22px;height:180px;display:flex;justify-content:center}
+.v img{width:112px;height:159px;border-radius:5px;border:2px solid #fff;box-shadow:0 6px 16px #0b2a2466;margin:0 var(--m);transform-origin:50% 130%;transform:rotate(var(--r))}
+.a{height:210px;overflow:hidden}.a img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% var(--oy,40%)}
+.svet .p{margin:0;border-radius:0;box-shadow:none;background:none;padding:18px 16px 14px;border-bottom:3px solid #c9a86a}.svet .p .zn{width:84px;height:84px;border-radius:10px}.svet .p .im{border:0;padding:0 0 0 16px}.svet .p b{font-size:25px}
 .t{margin:18px 16px 0}.t p{margin:0 0 12px}.b{display:block;text-align:center;background:#1f6b5e;color:#fff;font-weight:700;font-size:20px;border-radius:10px;padding:15px;margin:16px 16px 0}
 footer{margin:26px 16px 0;padding-top:12px;border-top:1px solid #e3e0d6;font-size:16px;color:#646a70}</style></head>
-<body><div class=s><div class=u id=u></div><div class=p><span class=zn id=z></span><div class=im><small>Тема 8</small><b>Персонаж и система персонажей</b></div></div><h2>Читать</h2><div class=l><a class=r href="Text_08_Turgenev_Mumu.pdf"><div class=k><svg viewBox="0 0 24 24" fill="none" stroke="#1f6b5e" stroke-width="2" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 4.7v13.6C7 18.100 10 18.600 12 20c2-1.400 5-1.900 8.500-1.700V4.700C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg></div><span><em>И. С. Тургенев</em><b>Муму</b></span><i>30 с.</i></a></div><footer>Введение в литературоведение: от понятия к анализу текста</footer></div>
+<body><div class="s"><div class=u id=u></div><div class=p><span class=zn id=z></span><div class=im><small>Тема 8</small><b>Персонаж и система персонажей</b></div></div><h2>Читать</h2><div class=l><a class=r href="Text_08_Turgenev_Mumu.pdf"><img class=ob src="../../assets/img/t/Text_08_Turgenev_Mumu.jpg" alt="" loading=lazy><span><em>И. С. Тургенев</em><b>Муму</b></span><i>30 с.</i></a></div><footer>Введение в литературоведение: от понятия к анализу текста</footer></div>
 <script>
 const star8=(cx,cy,R,r0)=>{let p='';for(let i=0;i<16;i++){const r=i%2?R*Math.SQRT1_2/Math.cos(Math.PI/8):R,a=(r0||0)+i*Math.PI/8;p+=(cx+r*Math.cos(a)).toFixed(2)+','+(cy+r*Math.sin(a)).toFixed(2)+' ';}return p;};
 let zn=0;
