@@ -102,6 +102,12 @@ body{font-size:19px}
 }
 @media(max-width:760px) and (max-height:620px){.intro h1{font-size:26px}.intro .lead{font-size:18px}.intro-card,.intro-card.gor{min-height:166px}.intro-card .znak svg{width:56px;height:56px}.btn{min-height:52px}}
 @media(max-width:350px){.brand{font-size:15px}.bookmark{width:28px;height:28px}.bookmark svg{width:28px;height:28px}}
+
+/* 27.12 (Д54): комментарии – только на первом экране; результат: в круге балл, под кругом проценты; кнопки окна – во всю ширину телефона */
+.score-wrap{order:-1;text-align:center}.score-wrap .small{display:none}.score-wrap .score-percent{margin:10px 0 0;font-size:16px;font-weight:700;white-space:nowrap;color:var(--green)}
+.score-number{line-height:1}.score-number span{display:block;margin-top:5px;font-size:20px}
+@media(max-width:760px){.score-wrap .score-percent{font-size:19px;margin-top:10px}.score-number{font-size:52px}.score-number span{font-size:20px}
+.result-actions .btn{width:100%}dialog{padding:22px 20px}dialog h2{font-size:25px}dialog p{font-size:18px;color:var(--text)}dialog .actions{flex-direction:column;align-items:stretch}dialog .btn{width:100%}#accept-confirm{order:2}}
 </style>
 </head>
 <body>
@@ -116,18 +122,16 @@ body{font-size:19px}
 <ul class="facts"><li><strong id="count"></strong><span>вопросов</span></li><li><strong>1 балл</strong><span>за верный ответ</span></li><li><strong>без спешки</strong><span>время не ограничено</span></li></ul>
 <div class="actions"><button id="start" class="btn primary">Начать тест <span aria-hidden="true">→</span></button></div></div>
 </section>
-<p id="intro-note" class="note">Выбирайте один ответ. До конца теста можно вернуться к любому вопросу. После теста – разбор ответов со страницами учебника.</p>
+<p id="intro-note" class="note">Выбирайте один ответ. К любому вопросу можно вернуться. После теста – разбор ответов со страницами учебника. Ответы никуда не отправляются; если закрыть страницу, тест начнётся заново.</p>
 <section id="quiz" hidden aria-label="Вопросы теста">
 <div class="quiz-top"><p id="kicker2" class="eyebrow"></p><button id="exit-quiz" class="btn plain">Выйти</button></div>
 <div class="quiz-layout"><aside class="sidebar"><h2>Ваши вопросы</h2><nav id="question-nav" class="question-nav" aria-label="Перейти к вопросу"></nav><p class="legend"></p><p id="progress-label" class="small" aria-live="polite"></p><div class="progress-track" role="progressbar" aria-label="Выбрано ответов" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div id="progress-fill" class="progress-fill"></div></div><p id="max-note" class="small"></p></aside>
 <div class="question-card"><p id="question-counter" class="eyebrow"></p><h2 id="question-title" tabindex="-1"></h2><div id="choices" class="choices" role="radiogroup" aria-labelledby="question-title"></div><div class="question-foot"><button id="prev" class="btn secondary">← Назад</button><button id="next" class="btn primary">Далее →</button></div></div></div>
 </section>
 <section id="result" class="result" hidden aria-labelledby="result-title"></section>
-<div class="privacy"><span class="dot" aria-hidden="true">○</span><p>Ответы и баллы не сохраняются и не отправляются. При выходе из теста, перезагрузке или закрытии страницы попытка сбрасывается.</p></div>
 </main>
-<footer><span id="foot-left"></span><span id="foot-right"></span></footer>
 </div>
-<dialog id="confirm"><h2 id="confirm-title"></h2><p id="confirm-message"></p><div class="actions"><button id="cancel-confirm" class="btn secondary">Продолжить тест</button><button id="accept-confirm" class="btn primary"></button></div></dialog>
+<dialog id="confirm"><h2 id="confirm-title"></h2><p id="confirm-message"></p><div class="actions"><button id="cancel-confirm" class="btn primary">Продолжить тест</button><button id="accept-confirm" class="btn secondary"></button></div></dialog>
 <script>
 (() => {
 'use strict';
@@ -154,7 +158,6 @@ if(CATALOG&&T){const a=el('a','','Все тесты');a.href=CATALOG;a.target='_
 if(!T){
  for(const id of ['intro','quiz','result','intro-note'])$(id).hidden=true;
  $('catalog').hidden=false;document.title='Онлайн-тесты · Введение в литературоведение';
- $('foot-left').textContent='Введение в литературоведение';$('foot-right').textContent='Онлайн-тесты к учебнику';
  for(const [name,ids] of GROUPS){const avail=ids.filter(i=>TESTS[i]);if(!avail.length)continue;const h=el('h2','cat-group',name);const ul=el('ul','cat-list');
   for(const i of avail){const t=TESTS[i];const li=el('li');const a=el('a');a.href=LINK(i);a.target='_top';const cn=el('span','cat-num');cn.innerHTML=STAR(t.znak);a.append(cn,el('span','',t.title+(t.subtitle?' · '+t.subtitle:'')));li.append(a);ul.append(li);}
   $('cat-body').append(h,ul);}
@@ -168,7 +171,6 @@ if(T.subtitle){$('intro-title').append(el('span','',T.subtitle));Object.assign($
 $('lead').textContent=T.lead;{const c=$('intro-card');if(T.img&&IMG){const im=el('img','kartina');im.src=IMG+T.img;im.alt='';if(T.img.startsWith('test/'))c.classList.add('gor');else im.style.setProperty('--oy',T.oy+'%');const z=el('div','znak');z.innerHTML=STAR(T.znak);const p=el('p');p.append(el('b','',T.kratko),el('span','',T.ref.replace(/^к /,'К ')));z.append(p);c.append(im,z);}else{c.classList.add('uzor');c.innerHTML=UZOR(T.znak);}}$('count').textContent=String(questions.length);
 $('max-note').append('Каждый верный ответ – 1 балл.');
 document.querySelector('[role="progressbar"]').setAttribute('aria-valuemax',String(questions.length));
-$('foot-left').textContent=T.label;$('foot-right').textContent=`${questions.length} вопросов · ${T.ref}`;
 const letters=['а','б','в','г'];
 let answers=questions.map(()=>null),current=0,stage='intro',pending=null;
 function switchView(view){for(const id of ['intro','quiz','result'])$(id).hidden=id!==view;$('intro-note').hidden=view!=='intro';stage=view;}
@@ -192,7 +194,7 @@ function renderQuestion(moveFocus=true){
   b.addEventListener('keydown',e=>{let target=null;if(['ArrowRight','ArrowDown'].includes(e.key))target=(i+1)%q.options.length;if(['ArrowLeft','ArrowUp'].includes(e.key))target=(i+q.options.length-1)%q.options.length;if(e.key==='Home')target=0;if(e.key==='End')target=q.options.length-1;if(target!==null){e.preventDefault();select(target);$('choices').children[target].focus();}});
   $('choices').append(b);
  });
- renderProgress();$('prev').disabled=current===0;$('next').textContent=current===questions.length-1?'Завершить тест':'Далее →';
+ renderProgress();$('prev').disabled=current===0;$('next').textContent=current===questions.length-1?'Завершить':'Далее →';
  if(moveFocus)focusTitle('question-title');
 }
 function renderProgress(){
@@ -207,7 +209,7 @@ function finish(){
  const score=answers.reduce((n,a,i)=>n+(a===questions[i].correct?1:0),0),percent=Math.round(score/questions.length*100);
  const root=$('result');root.replaceChildren();const top=el('div','result-top'),left=el('div');left.append(el('p','eyebrow','Самопроверка завершена'));
  const title=el('h1','',score===questions.length?'Отличный результат':'Результат вашей попытки');title.id='result-title';title.tabIndex=-1;left.append(title,el('p','lead',score===questions.length?'Все ответы верны. Основные понятия темы освоены.':'Посмотрите разбор ответов и вернитесь к понятиям, которые вызвали затруднения.'));
- const box=el('div','score-box');const number=el('div','score-number',String(score)+' ');number.id='score';number.append(el('span','',`/ ${questions.length}`));const scoreText=el('div');scoreText.append(el('p','score-percent',`${percent}% верных ответов`),el('p','small','1 верный ответ = 1 балл'));box.append(number,scoreText);box.style.setProperty('--p',percent);top.append(left,box);root.append(top);
+ const box=el('div','score-box');const number=el('div','score-number',String(score)+' ');number.id='score';number.append(el('span','',`из ${questions.length}`));const scoreText=el('div');scoreText.append(el('p','score-percent',`${percent}\u00a0% верных ответов`),el('p','small','1 верный ответ = 1 балл'));box.append(number);box.style.setProperty('--p',percent);const wrap=el('div','score-wrap');wrap.append(box,scoreText);top.append(left,wrap);root.append(top);
  const actions=el('div','actions result-actions');const retry=el('button','btn primary','Пройти ещё раз'),exit=el('button','btn secondary','Выйти из теста');retry.addEventListener('click',()=>{reset(false);start();});exit.addEventListener('click',()=>reset());actions.append(retry,exit);root.append(actions,el('p','note','Результат виден только сейчас. После выхода он исчезнет.'));
  const heading=el('h2','review-title','Разбор ответов');heading.style.marginTop='26px';root.append(heading);
  if(score<questions.length){const f=el('div','filter');f.setAttribute('role','group');f.setAttribute('aria-label','Какие ответы показать');const set=only=>{[...f.children].forEach((b,n)=>b.setAttribute('aria-pressed',String((n===1)===only)));root.querySelectorAll('.review').forEach(r=>{r.hidden=only&&!r.classList.contains('bad');});};
@@ -222,10 +224,11 @@ function finish(){
 function start(){switchView('quiz');renderQuestion();}
 $('start').addEventListener('click',start);
 $('prev').addEventListener('click',()=>{if(current>0){current--;renderQuestion();}});
-$('next').addEventListener('click',()=>{if(current<questions.length-1){current++;renderQuestion();return;}const remaining=answers.filter(a=>a===null).length;if(remaining)ask('Завершить без всех ответов?',`Без ответа: ${remaining} из ${questions.length}. Эти вопросы принесут 0 баллов.`,'Показать результат',finish);else finish();});
+$('next').addEventListener('click',()=>{if(current<questions.length-1){current++;renderQuestion();return;}const remaining=answers.filter(a=>a===null).length;if(remaining)ask('Завершить без всех ответов?',`Без ответа: ${remaining} из ${questions.length}. «Продолжить тест» откроет первый такой вопрос.`,'Показать результат',finish);else finish();});
 $('exit-quiz').addEventListener('click',()=>ask('Выйти из теста?','Текущие ответы будут очищены. Новая попытка начнётся с первого вопроса.','Выйти и очистить',()=>reset()));
-$('cancel-confirm').addEventListener('click',()=>{pending=null;$('confirm').close();});
-$('confirm').addEventListener('cancel',()=>{pending=null;});
+function goOn(){const toEmpty=pending===finish,i=answers.indexOf(null);pending=null;if($('confirm').open)$('confirm').close();if(toEmpty&&i>=0){current=i;renderQuestion();}}
+$('cancel-confirm').addEventListener('click',goOn);
+$('confirm').addEventListener('cancel',e=>{e.preventDefault();goOn();});
 $('accept-confirm').addEventListener('click',()=>{const action=pending;pending=null;$('confirm').close();if(action)action();});
 // Clear the live document before a possible back/forward-cache snapshot.
 window.addEventListener('pagehide',()=>reset(false));
