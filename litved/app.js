@@ -76,7 +76,7 @@ function otmetit(n){const t=T(n);if(!t.kon&&vse(n))t.kon=Date.now();zap()}
 function zvezda(L,nom,kl=''){const c=50,R=47,r=R*Math.SQRT1_2/Math.cos(Math.PI/8),p=(q,a)=>(c+q*Math.cos(a)).toFixed(1)+','+(c+q*Math.sin(a)).toFixed(1),s=Math.PI/8;let h='';for(let i=0;i<N;i++){const a=-Math.PI/2+i*2*s;h+=`<polygon class="lu${L[i]?' da':''} l${i%2}" data-l="${i}" points="${c},${c} ${p(r,a-s)} ${p(R,a)} ${p(r,a+s)}"/>`}return `<svg class="zve ${kl}" viewBox="0 0 100 100" role="img" aria-label="${typeof nom==='string'?(nom?'Контрольная точка '+nom:'Итоговый тест'):`${nom?`Тема ${nom}. `:''}Пройдено шагов: ${L.filter(Boolean).length} из ${N}`}">${h}<circle cx="50" cy="50" r="21" fill="#fff"/>${nom?`<text x="50" y="${nom>9?58:59}" text-anchor="middle">${nom}</text>`:`<polygon points="${star8(50,50,11)}" fill="#c9a86a"/>`}</svg>`}
 
 /* ---------- переходы ---------- */
-let V={e:'vhod'},NAP='vp',HP=null,NOVL=null,PRT=0;const PRIV=4600;   // NAP – куда идёт переход: vp вперёд, nz назад, vv раздел; HP – прежняя длина полосы; NOVL – только что пройденный шаг; PRT – таймер приветствия: через PRIV мс главная открывается сама (нажатие – сразу)
+let V={e:'vhod'},NAP='vp',HP=null,NOVL=null,PRT=0;const PRIV=3400;   // NAP – куда идёт переход: vp вперёд, nz назад, vv раздел; HP – прежняя длина полосы; NOVL – только что пройденный шаг; PRT – таймер приветствия: через PRIV мс главная открывается сама (нажатие – сразу)
 function put(v,zam,nap='vp'){V=v;NAP=nap;$('vest').classList.remove('on');try{history[zam?'replaceState':'pushState'](v,'')}catch(e){}risuy(true)}
 /* «Назад» может вести на экран, которого уже нет: курс начат заново, шаг не пройден, тест закрыт */
 function godno(v){if(!v||!v.e||!E[v.e])return{e:'kurs'};const n=v.n;if(n&&!D.T[n]||n&&KT(n)&&zamK(n))return{e:'kurs'};if(v.e==='razbor'&&!T(n).q.h.length)return KT(n)?{e:'kurs'}:{e:'tema',n};if(v.e==='shag'){const s=T(n).s[v.i];if(!s||zakr(n,v.i)||v.k>=SH(n,v.i).k.length&&!s.g||v.k>s.k&&!s.g)return{e:'tema',n}}return v}
@@ -86,10 +86,10 @@ const RAZD={teksty:'teksty',tekst:'teksty',terminy:'terminy',karty:'terminy',usp
 function vest(t,m){const v=$('vest');v.innerHTML=(m?lik(m):'')+`<span>${esc(t)}</span>`;v.classList.add('on');clearTimeout(vest.t);vest.t=setTimeout(()=>v.classList.remove('on'),2600)}
 function listok(h){$('list').innerHTML=`<div role="dialog" aria-modal="true">${h}<button class="kn b" data-d="zakryt">Закрыть</button></div>`;$('list').hidden=false}
 function risuy(vverh){
- if(vverh)DT=0;clearTimeout(PRT);
+ if(vverh)DT=0;clearTimeout(PRT);clearTimeout(PAZ);PAZ=0;
  const b=document.body;b.className=V.e==='vhod'?'vhod':POLN.includes(V.e)?'igra':'r-'+V.e+(V.e==='tekst'?' fon'+S.fon:'');
  $('ekran').className=vverh?'pv '+NAP:'';
- if(b.className==='vhod'){$('ekran').innerHTML=E.vhod();PRT=setTimeout(()=>{b.classList.add('uh');PRT=setTimeout(A.start,260)},PRIV);return}
+ if(b.className==='vhod'){$('ekran').innerHTML=E.vhod();const z=document.querySelector('.zs'),m=z.querySelector('img'),go=()=>{if(!z.isConnected||!z.classList.contains('zhd_'))return;clearTimeout(PRT);z.classList.remove('zhd_');PRT=setTimeout(A.start,PRIV)};if(m.complete)go();else{m.onload=m.onerror=go;PRT=setTimeout(go,1500)}return}
  if(b.className==='igra'){$('ekran').innerHTML=E[V.e](V);if(vverh){const p=document.querySelector('.pole');if(p){p.scrollTop=0;p.classList.add('vh_',NAP)}scrollTo(0,0);$('ekran').focus({preventScroll:true})}if(PO[V.e])PO[V.e](V);return}
  HP=null;const nz=NAZ[V.e];$('verh').innerHTML=nz?`<button class="na" data-d="nazad" aria-label="Назад">${ik('na')}</button><span>${{tema:'Тема '+(+V.n),sebya:'Повторение',razbor:V.n&&KT(V.n)?D.T[V.n].t:'Проверка',karty:'Карточки',dannye:'Мои данные',tekst:'',reg:'Имя для отчёта',prava:'Источники и права'}[V.e]??''}</span>`:'';$('verh').hidden=!nz;
  const rz=RAZD[V.e]||'kurs';$('niz').innerHTML=[['kurs','Курс'],['teksty','Тексты'],['terminy','Термины'],['uspehi','Успехи']].map(([k,t])=>`<button data-d="razd" data-k="${k}"${rz===k?' class="on" aria-current="page"':''}>${ik(k)}${t}</button>`).join('');
@@ -99,7 +99,7 @@ function risuy(vverh){
 const polya=r=>`<label for="fi">Фамилия и имя</label><input type="text" id="fi" autocomplete="name" maxlength="80" value="${esc(r?r.f:S.imya)}"><label for="gg">Группа</label><input type="text" id="gg" maxlength="30" value="${esc(r?r.g:S.gr)}">`,chi=t=>t.trim().replace(/\s+/g,' '),imyaOk=t=>{const L=t.split(' ');return L.length>1&&L.every(x=>x.length>1)&&!/\d/.test(t)},nachato=()=>D.sp.some(x=>proyd(x.n)||nachat(x.n,0))||KL_.some(k=>nachat(k,N-1)),kogda=k=>new Date(k).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
 const nazvSh=(n,i)=>i===N-1?'Проверка по теме':SH(n,i).t,risSh=(n,i)=>img((i===N-1?D.T[n].tr:SH(n,i).r)+'.webp'),nachat=(n,i)=>i===N-1?!!(T(n).q.p||T(n).q.h.length):T(n).s[i].k>0,tekT=()=>{const L=D.sp.filter(x=>D.T[x.n]&&!vse(x.n));return (L.find(x=>proyd(x.n)||nachat(x.n,sleduet(x.n)))||L[0]||{}).n},prov=n=>T(n).q.p||!T(n).q.h.length?'test':'razbor',zakr=(n,i=N-1)=>!KT(n)&&!(ODIN&&S.vsyo)&&!luchi(n)[i]&&!(i===N-1&&T(n).q.h.length)&&luchi(n).slice(0,i).includes(false);   // дорога по порядку: шаг открыт, когда пройдены все прежние; пройденное не закрывается
 const E={
-vhod:()=>`<div class="zs"><div class="scn"><img src="${img('vhod.webp')}" alt=""></div><span class="lst" aria-hidden="true">${LIST}</span><div class="zt"><h1 aria-label="ЛитВед">${[...'ЛитВед'].map((x,i)=>`<span aria-hidden="true" style="--i:${i}">${x}</span>`).join('')}</h1><div class="ukr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${'M'+star8(12,12,11).replace(/ /g,'L')+'Z'}"/></svg></div><p class="zp">Введение в литературоведение</p></div><div class="obk str_" aria-hidden="true"></div><div class="obk" aria-hidden="true"><div class="uz">${UZ}</div><i class="ram"></i><div class="med">${ROZA}${dom('roscha.webp','bol_')}</div></div><button class="prop" data-d="start" aria-label="Открыть главную страницу"></button></div>`,
+vhod:()=>`<div class="zs zhd_"><div class="scn"><img src="${img('vhod.webp')}" alt=""></div><div class="zt"><h1>ЛитВед</h1><div class="ukr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${'M'+star8(12,12,11).replace(/ /g,'L')+'Z'}"/></svg></div><p class="zp">Введение в литературоведение</p></div><button class="prop" data-d="start" aria-label="Открыть главную страницу"></button></div>`,
 kurs:()=>{const im=S.imya.split(' ')[1]||'',tk=tekT(),zvz=D.sp.filter(x=>D.T[x.n]&&vse(x.n)).length,nov=!nachato(),pz=nov?'начнём':'продолжим';
  return `<div class="shap"><div class="uz">${UZ}</div>${BLIK}<button class="kto" data-d="dannye" aria-label="Мои данные">${ava(S.av)}</button><h1>${im?`${esc(im)}, ${pz}`:pz[0].toUpperCase()+pz.slice(1)}?</h1><div class="shn"><p>Собрано звёзд <b>${zvz} из 15</b></p>${dom15()}</div></div>`+
  D.mod.map(([r,t,a,b])=>`<section class="mod"><h2>Модуль ${r}</h2><p class="s">${t}</p>${D.sp.slice(a-1,b).map(x=>{const e=!!D.T[x.n],p=e?proyd(x.n):0;return `<button class="tem${x.n===tk?' tek':''}" ${e?`data-d="tema" data-n="${x.n}"`:'disabled'}>${dom('t'+x.n+'.webp',p===N?'zol':'')}<span><b>${per(x.t)}</b><small>${!e?'Готовится':p===N?'Звезда собрана':x.n===tk?(p||nachat(x.n,0)?`Продолжить: шаг ${sleduet(x.n)+1} из ${N}`:'Начать'):`Лучей: ${p} из ${N}`}</small></span>${zvezda(luchi(x.n),+x.n)}</button>`}).join('')}${ktb('K'+(D.mod.findIndex(m=>m[0]===r)+1))}</section>`).join('')+`<section class="mod"><h2>Весь курс</h2>${ktb('KI')}</section>`},
@@ -137,10 +137,6 @@ const urov=(n,a)=>`<div class="uro">${UR.map((t,u)=>`<div><span>${t}</span><i>${
 const pism=n=>D.T[n].sh.flatMap((x,i)=>x.k.map((z,k)=>[i,k,z])).filter(x=>x[2].v==='write');
 /* домик: крыша – раскрытая книга; внутри рисунок. dom15 – домик главной: этаж – модуль, окно – тема, свет – пройденные шаги */
 const krysha=(a,b,c,y)=>{const d=k=>`M${a} ${c+k}C${a+16} ${c-13+k} ${b-9} ${y+4+k} ${b} ${y+k}C${b+9} ${y+4+k} ${2*b-a-16} ${c-13+k} ${2*b-a} ${c+k}`;return `<g fill="none" stroke-linecap="round"><path class="obl" stroke-width="7" d="${d(0)}"/><path stroke="#fffaf0" stroke-width="6" d="${d(6)}"/><path stroke="#cdbb97" stroke-width=".9" d="${d(5)}${d(7.4)}"/></g>`};
-/* листья берёз на приветствии: x %, y %, размер, задержка */
-const LIST=[[8,30,11,2],[24,24,9,2.7],[41,34,12,1.7],[58,28,8,3.1],[72,38,10,2.3],[90,31,9,2.9]].map(([x,y,r,t])=>`<i style="left:${x}%;top:${y}%;width:${r}px;height:${r*1.5}px;animation-delay:${t}s"></i>`).join('');
-/* розетка «Гирих» на обложке приветствия: линии прочерчиваются (pathLength=1), лучи загораются по одному */
-const ROZA=`<svg class="roz" viewBox="0 0 200 200" aria-hidden="true">${Array.from({length:8},(_,i)=>`<path class="luc" style="--i:${i}" transform="rotate(${i*45} 100 100)" d="M100 100L88 26 100 4 112 26Z"/>`).join('')}${[97,76,55].map((r,i)=>`<polygon class="lin" style="--i:${i}" pathLength="1" points="${star8(100,100,r)}"/>`).join('')}</svg>`;
 /* гранат на дороге темы: зелёный – впереди, красный – текущий шаг, спелый с зёрнами – пройден (цвета в app.css) */
 const GRAN='<svg class="gra" viewBox="0 0 104 104" aria-hidden="true"><path class="gli" d="M58 4C70-12 88-12 98-4 90 8 74 12 58 4Z"/><path class="gpl" d="M52 6C82 4 104 26 104 55S82 106 52 106 0 84 0 55 22 4 52 6Z"/><path class="gpl" d="M38 12L32-9 43-2 52-13 61-2 72-9 66 12Z"/></svg>',ZERNA=`<svg class="gra zer" viewBox="0 0 104 104" aria-hidden="true"><path d="M3 66C12 60 26 72 32 100 16 96 5 84 3 66Z" fill="#fbe9d3"/><g fill="#d63a4c">${[[10,72],[18,76],[14,83],[23,86],[25,94]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="3.9" ry="4.8"/>`).join('')}</g></svg>`;
 /* искорки на зелёном фоне: x %, y %, размер, задержка */
@@ -181,7 +177,7 @@ const A={
  dannye:()=>put({e:'dannye',iz:{...V}}),avat:d=>{S.av=S.av===d.k?'':d.k;zap();ton('shch');document.querySelectorAll('.avy button').forEach(x=>x.setAttribute('aria-checked',x.dataset.k===S.av));$('mav').innerHTML=ava(S.av,'bol pryg')},
  bkr:(d,el)=>{const y=el.getBoundingClientRect().top;S.raz=Math.min(RAZM.length-1,Math.max(0,S.raz+ +d.x));zap();razmer();$('rzn').textContent=RAZM[S.raz][0];[...$('urb').children].forEach((x,i)=>x.classList.toggle('on',i<=S.raz));document.querySelectorAll('.bkr button').forEach(b=>b.disabled=S.raz===(+b.dataset.x<0?0:RAZM.length-1));scrollBy(0,el.getBoundingClientRect().top-y)},   // кнопка остаётся под пальцем
  pamp:()=>{zap();vest(pamyat?'Ответы сохранены.':'Пока не получилось. Освободите место в телефоне.')},prava:()=>put({e:'prava'}),
- start:()=>{clearTimeout(PRT);const h=document.createElement('div');h.id='zan_';document.body.append(h);setTimeout(()=>h.remove(),600);put({e:'kurs'},true,'vv');if(!pamyat)netPam()},
+ start:()=>{clearTimeout(PRT);const z=document.querySelector('.zs');if(z){const h=document.createElement('div');h.id='zan_';z.querySelectorAll('.scn,.zt,.zt>*').forEach(e=>{const c=getComputedStyle(e);e.style.transform=c.transform;e.style.opacity=c.opacity});h.append(z);h.inert=true;document.body.append(h);setTimeout(()=>h.remove(),750)}put({e:'kurs'},true,'vv');if(!pamyat)netPam()},
  /* имя для отчёта: ввод – «Это Вы?» – закрыто; исправить можно один раз (отметка в отчёте), сменить – только начав курс заново */
  regd:()=>{const f=chi($('fi').value),g=chi($('gg').value);if(!imyaOk(f)){vest('Напишите фамилию и имя полностью.');$('fi').focus();return}if(!g){vest('Напишите группу.');$('gg').focus();return}if(V.isp&&f===S.imya){vest('Имя не изменилось.');return}RG={f,g};put({...V,p:1})},
  regok:()=>{const v=V;if(v.isp&&S.podt)S.ispr={bylo:S.imya,k:Date.now()};S.imya=RG.f;S.gr=RG.g;S.podt=S.podt||Date.now();RG=null;zap();put(v.n?{e:KT(v.n)?'razbor':'uspehi',n:v.n}:{e:'dannye'},true);if(v.n)otchet(v.n,!!v.o);else vest('Имя исправлено.')},
@@ -222,7 +218,7 @@ const per=(s,n=12)=>s.replace(/[А-Яа-яЁё]{7,}/g,w=>w.length<n?w:w.replace(
 const HOR=['Верно!','Точно!','Именно так!','Отлично!','Да, так и есть!','Вы правы!','Хорошо замечено!','Прекрасно!'],TEP=['Нашли!','Теперь верно.','Вот теперь точно.'],NEV=['Почти. Попробуйте ещё.','Не то. Посмотрите ещё раз.','Нет, подумайте ещё.','Пока нет. Перечитайте задание.'];
 /* звёздочка: r – радость, u – улыбка, d – задумалась */
 const LIK={r:'<path d="M35 47q5-8 10 0M55 47q5-8 10 0"/><path d="M38 57q12 17 24 0Z" fill="#8e3b4a"/>',u:'<path d="M40 43v5M60 43v5M40 59q10 8 20 0"/>',d:'<path d="M43 44v5M63 44v5M44 63q7-5 14-1M36 36q5-4 10-2"/>'},lik=m=>`<svg class="lik l_${m}" viewBox="0 0 100 100" aria-hidden="true"><polygon points="${star8(50,50,47)}" fill="#efd08c"/><circle cx="50" cy="50" r="27" fill="#fffaf0"/><g fill="none" stroke="#193347" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${LIK[m]}</g></svg>`;
-let pod=0,hi=0,ni=0,au=null,FX=null;
+let pod=0,hi=0,ni=0,au=null,FX=null,PAZ=0;
 const drozh=ok=>{try{navigator.vibrate&&navigator.vibrate(ok?14:[30,50,30])}catch(e){}};
 /* звук: включён сразу, выключается значком вверху шага или в «Мои данные» */
 const NOTY={da:[[659,0,.14],[988,.08,.22]],net:[[247,0,.16],[208,.1,.2]],luch:[[523,0,.16],[659,.1,.16],[784,.2,.16],[1047,.3,.42]],shch:[[880,0,.05]]};
@@ -252,7 +248,7 @@ function ekran(z,s,k,K){
  if(z.v==='seq')h=zag+`<ol class="ryd">${z.c.map((_,p)=>`<li class="${p<s.m.length?'da':''}">${p<s.m.length?esc(z.o[s.m[p]]):''}</li>`).join('')}</ol>${z.o.map((x,i)=>s.m.includes(i)?'':`<button class="va" data-d="por" data-i="${i}"><span>${esc(x)}</span></button>`).join('')}`;
  if(z.v==='vern'){const j=Math.min(s.i,z.p.length-1),[t,v,e]=z.p[j];h=`<h1 class="ce">Верю – не верю</h1><div class="kol">${z.p.length>1?z.p.map((_,i)=>`<i class="${i<=j?'on':''}"></i>`).join(''):''}</div><div class="kvr${s.o===null&&!s.d?'':(s.d?!s.e[j]:s.o===v)?' h':' n'}" id="kvr"><p>${per(esc(t))}</p>${s.o===null&&!s.d?'':`<span><b>${v?'Верно':'Неверно'}.</b> ${per(esc(e))}</span>`}</div>`;
   if(!s.d&&s.o===null)p='<div class="ryad"><button class="kn g" data-d="vern" data-o="0">Не верю</button><button class="kn" data-d="vern" data-o="1">Верю</button></div>';else if(!s.d)p='<button class="kn" data-d="vdal">Дальше</button>'}
- if(z.v==='ugly'){const j=s.i;h=f+zag+(s.d?'':`<div class="pre" id="pre"><small>${j+1} из ${z.p.length}</small><p>${esc(z.p[j][0])}</p></div>`)+(s.d?`<div class="kor_">${z.b.map((b,i)=>`<div><b>${esc(b)}</b>${z.p.filter(x=>x[1]===i).map(x=>`<p>${esc(x[0])}</p>`).join('')}</div>`).join('')}</div>`:`<div class="kor">${z.b.map((b,i)=>`<button data-d="kor" data-i="${i}" class="k${i}"${s.x.includes(i)?' disabled':''}>${per(esc(b),9)}</button>`).join('')}</div>${j?`<p class="pdk h">${esc(z.b[z.p[j-1][1]])}: ${esc(z.p[j-1][0])}</p>`:''}`)}
+ if(z.v==='ugly'){const j=s.i;h=f+zag+(s.d?'':`<div class="pre" id="pre"><div class="prv"><small>${j+1} из ${z.p.length}</small><span class="kol" aria-hidden="true">${z.p.map((_,i)=>`<i class="${i<=j?'on':''}"></i>`).join('')}</span><b class="vrn">Верно</b></div><p>${esc(z.p[j][0])}</p></div>`)+(s.d?`<div class="kor_">${z.b.map((b,i)=>`<div><b>${esc(b)}</b>${z.p.filter(x=>x[1]===i).map(x=>`<p>${esc(x[0])}</p>`).join('')}</div>`).join('')}</div>`:`<div class="kor">${z.b.map((b,i)=>`<button data-d="kor" data-i="${i}" class="k${i}"${s.x.includes(i)?' disabled':''}>${per(esc(b),9)}</button>`).join('')}</div>`)}
  if(z.v==='bukvy'){const j=Math.min(s.i,z.p.length-1),[w,I,t,bk]=z.p[j],b=s.d?I.map(i=>w[i]):s.b;h=`<p class="pdk">Вставьте буквы${z.p.length>1?`: слово ${j+1} из ${z.p.length}`:''}</p><p class="zad ce">${esc(t)}</p><div class="slv" aria-label="${s.d?w:'слово с пропусками'}">${[...w].map((c,i)=>{const q=I.indexOf(i);return q<0?`<i>${c}</i>`:`<i class="${q<b.length?'da':q===b.length?'tut':'pu'}">${b[q]||''}</i>`}).join('')}</div>${s.d?`<div class="kor_"><div>${z.p.map(x=>`<p><b>${x[0].toLowerCase()}</b> – ${esc((x[2][1]===x[2][1].toUpperCase()?x[2][0]:x[2][0].toLowerCase())+x[2].slice(1))}</p>`).join('')}</div></div>`:b.length===I.length?'':`<div class="bk">${[...bk].map((c,i)=>`<button data-d="bkv" data-i="${i}"${(s.u||[]).includes(i)?' disabled':''}>${c}</button>`).join('')}</div>`}`;if(!s.d&&b.length===I.length)p='<button class="kn" data-d="bdal">Следующее слово</button>'}
  if(z.v==='naiti')h=zag+`<div class="nai">${z.p.map((t,i)=>`<button class="${s.m.includes(i)?'ok':s.x.includes(i)?'ne':''}" data-d="nai" data-i="${i}"${s.d?' disabled':''}>${esc(t)}</button> `).join('')}</div>`+(s.d?'':`<p class="pdk">Найдено: ${s.m.length} из ${z.c.length}</p>`);
  if(z.v==='prognoz'){const pr=T(V.n).pro[z.id];h=f+zag+z.o.map((o,i)=>`<button class="va${pr===i?' on':''}" data-d="prg" data-i="${i}"><span>${esc(o)}</span></button>`).join('')+(pr===undefined?'':`<p class="pdk">${esc(z.e)}</p>`);p=pr===undefined?'<p class="pdk">Здесь нет неверного ответа</p>':dalee()}
@@ -284,7 +280,9 @@ E.shag=({n,i,k})=>{const K=SH(n,i).k,s=T(n).s[i];if(k<K.length)return ekran(K[k]
 
 /* ---------- ходы ---------- */
 const tek=()=>V.e==='tren'?[TR.L[TR.k],TR.z[TR.k]]:V.e==='povt'?[P.q,P.z]:V.e==='test'?igraP(T(V.n).q.p):[SH(V.n,V.i).k[V.k],T(V.n).s[V.i].z[V.k]];
-function hod(f){const[z,s]=tek();FX=null;f(z,s);if(V.e==='shag'||V.e==='test')zap();risuy();if(FX){if(s.d&&edin(z)){const p=document.querySelector('.pult');p.classList.add('vs')}const q=FX.sel&&document.querySelector(FX.sel);if(s.d&&edin(z)&&srazu(z,s)===edin(z))iskry(q,pod>=5?22:pod>=3?16:12);if(q)q.classList.add(FX.ok?'pryg':'tryas');FX=null}}
+function hod(f,sled){const[z,s]=tek();FX=null;f(z,s);if(V.e==='shag'||V.e==='test')zap();pokaz(z,s,sled)}
+/* sled – на экране следующий вопрос: он въезжает справа, чтобы смена была видна */
+function pokaz(z,s,sled){risuy();if(sled){const p=document.querySelector('.pole'),k=p&&p.querySelector('#pre,#kvr,.slv,.chet');if(p){p.scrollTop=0;if(!k||k.id!=='pre')p.classList.add('vh_','vp')}if(k)k.classList.add('nov_')}if(FX){if(s.d&&edin(z)){const p=document.querySelector('.pult');p.classList.add('vs')}const q=FX.sel&&document.querySelector(FX.sel);if(s.d&&edin(z)&&srazu(z,s)===edin(z))iskry(q,pod>=5?22:pod>=3?16:12);if(q)q.classList.add(FX.ok?'pryg':'tryas');FX=null}}
 const vOtchet=s=>{const x=T(V.n).s[V.i];if(x.g&&s.s)x.g.z[V.k]=JSON.parse(JSON.stringify(s))};   // правка ответа после прохождения попадает в отчёт
 const osh=(s,u)=>{s.e[u]=(s.e[u]||0)+1};
 Object.assign(A,{
@@ -298,14 +296,17 @@ Object.assign(A,{
  lev:d=>hod((z,s)=>{s.a=s.a===+d.i?undefined:+d.i;para(z,s)}),prav:d=>hod((z,s)=>{s.b=s.b===+d.i?undefined:+d.i;para(z,s)}),
  por:d=>hod((z,s)=>{const i=+d.i,p=s.m.length;if(z.c[p]===i){s.m.push(i);if(s.m.length===z.c.length-1)s.m.push(z.c[p+1]);s.d=s.m.length===z.c.length;reak(1,`.ryd li:nth-child(${p+1})`)}else{osh(s,p);reak(0,`[data-d=por][data-i="${i}"]`)}}),
  vern:d=>hod((z,s)=>{s.o=+d.o;const ok=s.o===z.p[s.i][1];if(!ok)osh(s,s.i);pod=ok?pod+1:0;ton(ok?'da':'net');drozh(ok);FX={ok,sel:'#kvr'};if(s.i===z.p.length-1)s.d=true}),
- vdal:()=>hod((z,s)=>{s.i++;s.o=null}),
- kor:d=>hod((z,s)=>{const i=+d.i;if(z.p[s.i][1]===i){s.x=[];s.i++;s.d=s.i===z.p.length;reak(1,'#pre')}else{osh(s,s.i);s.x.push(i);reak(0,`.k${i}`)}}),
+ vdal:()=>hod((z,s)=>{s.i++;s.o=null},1),
+ kor:d=>{if(PAZ)return;const[z,s]=tek(),i=+d.i;if(z.p[s.i][1]!==i){hod((z,s)=>{osh(s,s.i);s.x.push(i);reak(0,`.k${i}`)});return}
+  s.x=[];s.i++;s.d=s.i===z.p.length;if(V.e==='shag'||V.e==='test')zap();reak(1,null);const fx=FX;FX=null;   // ответ сохранён сразу; на экране: «Верно» – карточка уезжает – въезжает следующая; уход с экрана таймер снимает (risuy)
+  const k=$('pre'),b=document.querySelector(`.kor .k${i}`);k.classList.add('ver_');b.classList.add('vyb_');b.parentNode.classList.add('zhd_');
+  PAZ=setTimeout(()=>{k.classList.add('uh_');PAZ=setTimeout(()=>{PAZ=0;FX=fx;pokaz(z,s,!s.d)},220)},650)},
  bkv:d=>hod((z,s)=>{const[w,I,,bk]=z.p[s.i],c=bk[+d.i];s.u=s.u||[];if(w[I[s.b.length]]===c){s.b.push(c);s.u.push(+d.i);const g=s.b.length===I.length;if(g&&s.i===z.p.length-1)s.d=true;if(g)reak(1,'.slv');else FX={ok:1,sel:null}}else{osh(s,s.i);reak(0,`[data-d=bkv][data-i="${d.i}"]`)}}),
  chetv:d=>hod((z,s)=>{const i=+d.i,q=z.p[s.i];if(s.o!==null)return;if(i===q[z.v==='kto'?2:1]){s.o=i;reak(1,`[data-d=chetv][data-i="${i}"]`)}else{s.x.push(i);osh(s,s.i);reak(0,`[data-d=chetv][data-i="${i}"]`)}}),
- chdal:()=>{const[z,s]=tek();if(s.i<z.p.length-1){hod((z,s)=>{s.i++;s.o=null;s.x=[];s.n=1})}else{s.d=true;A.vpr()}},
+ chdal:()=>{const[z,s]=tek();if(s.i<z.p.length-1){hod((z,s)=>{s.i++;s.o=null;s.x=[];s.n=1},1)}else{s.d=true;A.vpr()}},
  podsk:()=>hod((z,s)=>{s.n++;ton('shch')}),
  mem:d=>hod((z,s)=>{const i=+d.i;if(s.op.length>1)s.op=[];s.op.push(i);if(s.op.length===2&&s.P[s.op[0]]>>1===s.P[i]>>1){s.m.push(s.P[i]>>1);s.op=[];s.d=s.m.length===z.p.length;reak(1,`[data-d=mem][data-i="${i}"]`)}else ton('shch')}),
- bdal:()=>hod((z,s)=>{s.i++;s.b=[];s.u=[]}),
+ bdal:()=>hod((z,s)=>{s.i++;s.b=[];s.u=[]},1),
  nai:d=>hod((z,s)=>{const i=+d.i;if(s.m.includes(i))return;if(z.c.includes(i)){s.m.push(i);s.d=s.m.length===z.c.length;reak(1,`[data-d=nai][data-i="${i}"]`)}else if(!s.x.includes(i)){s.x.push(i);osh(s,0);reak(0,`[data-d=nai][data-i="${i}"]`)}}),
  prg:d=>hod((z,s)=>{T(V.n).pro[z.id]=+d.i;s.d=true;drozh(1)}),otkm:()=>hod((z,s)=>{s.d=true}),shkl:()=>hod((z,s)=>{s.d=true;drozh(1)}),
  pisat:()=>hod((z,s)=>{s.s=s.v.slice();s.tq=z.t[s.q];s.d=true;drozh(1);ton('da');vOtchet(s)}),
@@ -321,7 +322,7 @@ function poIgry(z,s){if(!z)return;
 try{history.replaceState(V,'')}catch(e){}
 risuy();
 /* рисунки текущей темы и начальных страниц – заранее, чтобы не мигали */
-if(!ODIN)setTimeout(()=>['roscha.webp',...D.sp.map(x=>'t'+x.n+'.webp'),...[D.T[tekT()]].filter(Boolean).flatMap(t=>[t.tr+'.webp',...t.sh.map(x=>x.r+'.webp')])].forEach(f=>{const i=new Image;i.src=img(f)}),300);
+if(!ODIN)setTimeout(()=>[...D.sp.map(x=>'t'+x.n+'.webp'),...[D.T[tekT()]].filter(Boolean).flatMap(t=>[t.tr+'.webp',...t.sh.map(x=>x.r+'.webp')])].forEach(f=>{const i=new Image;i.src=img(f)}),300);
 if(!ODIN&&!window.LitVedApp&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* ---------- отчёт PDF: листы рисуются на холсте и складываются в файл; интернет не нужен ---------- */
 async function otchet(n,otpr){
