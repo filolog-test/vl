@@ -13,15 +13,20 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="i/znak-192.png">
 <link rel="apple-touch-icon" href="i/znak-180.png">
-<link rel="stylesheet" href="app.css">
 </head>
-<body data-ver="4def129cc2">
+<body data-ver="f864a718cf">
 <header id="verh"></header>
 <main id="ekran" tabindex="-1"></main>
 <nav id="niz" aria-label="Разделы"></nav>
 <div id="list" hidden></div>
 <div id="vest" role="status" aria-live="polite"></div>
-<script src="dannye.js"></script>
-<script src="app.js"></script>
+<script>
+/* загрузка по порядку; оборвалась связь – повтор, пока не получится (иначе остаётся пустой экран) */
+(function z(L,n){if(!L.length)return;var f=L[0],c=/css$/.test(f),e=document.createElement(c?'link':'script'),s=document.getElementById('svz');
+if(c){e.rel='stylesheet';e.href=f+(n?'?'+n:'')}else e.src=f+(n?'?'+n:'');
+e.onload=function(){if(s)s.remove();z(L.slice(1),0)};
+e.onerror=function(){e.remove();if(!s){s=document.createElement('p');s.id='svz';s.style.cssText='position:fixed;left:24px;right:24px;top:40%;text-align:center;font:20px/1.4 sans-serif;color:#1f6b5e';s.textContent='Связь прервалась. Загружаю ещё раз…';document.body.append(s)}setTimeout(function(){z(L,n+1)},Math.min(n+1,5)*1000)};
+document.head.append(e)})(['app.css','dannye.js','app.js'],0)
+</script>
 </body>
 </html>
