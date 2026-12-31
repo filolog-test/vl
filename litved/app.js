@@ -371,9 +371,15 @@ async function otchet(n,otpr){
   await Promise.all(['400 20px "PT Serif"','400 20px "PT Sans"','700 20px "PT Sans"','700 20px "PT Serif"'].map(f=>document.fonts.load(f,'Аа')));
   const f=new File([pdf(listy(n))],`LitVed_${KT(n)?n==='KI'?'Itogovyj_test':'Kontrolnaya_tochka_'+n[1]:'Tema_'+n}.pdf`,{type:'application/pdf'});
   if(window.LitVedApp){const r=new FileReader;r.onload=()=>LitVedApp.fajl(f.name,r.result.split(',')[1],!!otpr);r.readAsDataURL(f);return}   // приложение Android: отправка и сохранение – через телефон
-  if(otpr&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:`ЛитВед. ${KT(n)?D.T[n].t:'Тема '+ +n}`});return}catch(e){if(e.name==='AbortError')return}}
-  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);vest(otpr?'Файл сохранён. Отправьте его преподавателю.':'Файл сохранён в «Загрузках».')
+  OTF=f;if(!otpr){sohrF(f);vest('Файл сохранён в «Загрузках».');return}
+  if(navigator.canShare&&navigator.canShare({files:[f]})){if(await podelis(f))listok(`<h2>Отчёт готов</h2><p>Нажмите «Отправить» и выберите, куда: Telegram, почта или другое.</p><button class="kn" data-d="otpr2">Отправить</button><button class="kn b" data-d="sohrf">Сохранить в телефоне</button>`)}else ruka()
  }catch(e){vest('Не получилось создать отчёт. Попробуйте ещё раз.');console.error(e)}}
+/* отправка: меню телефона «Поделиться»; не открылось – кнопка в листке (новое нажатие), браузер этого не умеет – подсказка, как отправить самому. Без предупреждения файл не скачивается */
+let OTF=null;
+const podelis=f=>navigator.share({files:[f],title:f.name}).then(()=>'',e=>e.name==='AbortError'?'':e.name);   // '' – отправлено или студент сам закрыл меню
+function sohrF(f){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+const ruka=()=>listok(`<h2>Как отправить отчёт</h2><p>Сохраните отчёт в телефоне и прикрепите его в чате:</p><ol class="ruk"><li>Нажмите «Сохранить отчёт». Если телефон спросит, выберите «Загрузить».</li><li>Откройте чат с преподавателем, например в Telegram.</li><li>Нажмите на скрепку, выберите «Файл» и отчёт:<br><b>${esc(OTF.name).replace(/_/g,'_<wbr>')}</b></li></ol><button class="kn" data-d="sohrf">Сохранить отчёт</button>`);
+Object.assign(A,{otpr2:()=>{podelis(OTF).then(r=>r?ruka():zl())},sohrf:()=>{zl();sohrF(OTF);vest('Отчёт – в «Загрузках» телефона.')}});
 /* отчёт – всегда один лист А6 (105 × 148 мм): кто, результат, уровни, что повторить, письменный разбор (или результат по темам), место для оценки. Длинный разбор печатается мельче, чтобы поместиться */
 function listy(n){
  const W=1240,H=1748,M=76,w=W-2*M,C={iz:'#1f6b5e',gr:'#8e3b4a',te:'#193347',se:'#566470',grs:'#f8e9e6',zo:'#c9a86a',kr:'#fbf8f2',pu:'#dfe3df'},d=D.T[n],t=T(n),PP=t.q.h,b=luch_(n),K=b.L.length,v=vern(n,b),k=document.createElement('canvas');k.width=W;k.height=H;const c=k.getContext('2d');let y;
