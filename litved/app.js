@@ -89,9 +89,10 @@ function put(v,nap='vp'){const W=put_(v);if(nap==='vp'&&W.length<ST.length&&kl_(
 const zl=()=>{$('list').hidden=true;sver()};
 /* «Назад» может вести на экран, которого уже нет: курс начат заново, шаг не пройден, тест закрыт */
 function godno(v){if(!v||!v.e||!E[v.e])return{e:'kurs'};const n=v.n;if(n&&!D.T[n]||n&&KT(n)&&zamK(n))return{e:'kurs'};if(v.e==='razbor'&&!T(n).q.h.length)return KT(n)?{e:'kurs'}:{e:'tema',n};if(v.e==='shag'){const s=T(n).s[v.i];if(!s||zakr(n,v.i)||v.k>=SH(n,v.i).k.length&&!s.g||v.k>s.k&&!s.g)return{e:'tema',n}}return v}
+function zhiv(){if(V.e==='reg'&&(S.podt&&(!V.isp||S.ispr)||V.p&&!RG))V={e:'dannye'};if(V.e==='tren'&&!TR)V=NAZ.tren(V);if(V.e==='test'&&(!T(V.n).q.p||zakr(V.n))||V.e==='povt')V=KT(V.n)?{e:'kurs'}:{e:'tema',n:V.n};}   // экран, для которого уже нет данных, – заменить ближайшим
 addEventListener('popstate',()=>{const{st=[],l,...s}=history.state||{e:'kurs'},d=st.length;if(ZHD){ZHD=0;sver();return}
  if(!$('list').hidden){$('list').hidden=true;if(d===ST.length-1&&kl_(s)===kl_(V))return}
- V=godno(ST[d]&&kl_(ST[d])===kl_(s)?ST[d]:s);NAP='nz';if(V.e==='reg'&&(S.podt&&(!V.isp||S.ispr)||V.p&&!RG))V={e:'dannye'};if(V.e==='tren'&&!TR)V=NAZ.tren(V);if(V.e==='test'&&(!T(V.n).q.p||zakr(V.n))||V.e==='povt')V=KT(V.n)?{e:'kurs'}:{e:'tema',n:V.n};ST=put_(V);risuy(true);sver()});
+ V=godno(ST[d]&&kl_(ST[d])===kl_(s)?ST[d]:s);NAP='nz';zhiv();ST=put_(V);risuy(true);sver()});
 const NAZ={tema:()=>({e:'kurs'}),shag:v=>v.iz?{e:v.iz}:({e:'tema',n:v.n}),reg:v=>v.p?{...v,p:0}:v.n?(KT(v.n)?{e:'razbor',n:v.n}:{e:'uspehi'}):{e:'dannye'},test:v=>KT(v.n)?{e:'kurs'}:{e:'tema',n:v.n},razbor:v=>KT(v.n)?{e:'kurs'}:{e:'tema',n:v.n},povt:v=>({e:'razbor',n:v.n}),sebya:v=>({e:'tema',n:v.n}),tekst:v=>v.iz||{e:'teksty'},dannye:v=>v.iz||{e:'kurs'},prava:()=>({e:'dannye'}),karty:()=>({e:'terminy'}),tren:v=>v.iz||{e:'terminy'}};
 const RAZD={teksty:'teksty',tekst:'teksty',terminy:'terminy',karty:'terminy',uspehi:'uspehi'},POLN=['shag','tren','test','povt'];
 function vest(t,m){const v=$('vest');v.innerHTML=(m?lik(m):'')+`<span>${esc(t)}</span>`;v.classList.add('on');clearTimeout(vest.t);vest.t=setTimeout(()=>v.classList.remove('on'),2600)}
@@ -337,7 +338,11 @@ function poIgry(z,s){if(!z)return;
  if(z.v==='shkala'){const r=$('shk');r.oninput=()=>{s.z=+r.value;$('lic').innerHTML=lico(s.z,z.gr)};r.onchange=zap}
  if(z.v==='write'){const vys=p=>{p.style.height='auto';p.style.height=p.scrollHeight+4+'px'};document.querySelectorAll('[data-p]').forEach(p=>{vys(p);p.oninput=()=>{const i=+p.dataset.p;s.v[i]=p.value;zap();vys(p);if(z.p[i][2])$('cst').innerHTML=stC(p.value);const u=document.querySelector('.pult');u.innerHTML=`<button class="kn" data-d="pisat"${polnW(s)?'':' disabled'}>${polnW(s)?'Сохранить разбор':`Заполнено: ${s.v.filter(x=>x.trim()).length} из 4`}</button>`}})}
  if(z.v==='vern'&&!s.d&&s.o===null){const k=$('kvr');let x0=null,dx=0;k.onpointerdown=e=>{x0=e.clientX;try{k.setPointerCapture(e.pointerId)}catch(_){}};k.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;k.style.transform=`translateX(${dx}px) rotate(${dx/22}deg)`;k.dataset.c=dx>40?'Верю':dx<-40?'Не верю':''};k.onpointerup=k.onpointercancel=()=>{if(x0===null)return;x0=null;k.style.transform='';k.dataset.c='';if(Math.abs(dx)>90)A.vern({o:dx>0?1:0});dx=0}}}
-document.addEventListener('gesturestart',e=>e.preventDefault());   // iPhone: страница не увеличивается
+/* страница пальцами не увеличивается: gesturestart – iPhone; два пальца – браузеры, которые разрешают увеличение вопреки странице (настройка «Принудительное масштабирование») */
+document.addEventListener('gesturestart',e=>e.preventDefault());
+for(const t of['touchstart','touchmove'])document.addEventListener(t,e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
+/* страницу обновили – остаёмся на том же экране; приветствие – только при запуске */
+{const{st,l,...s}=history.state||{},r=performance.getEntriesByType('navigation')[0];if(s.e&&s.e!=='vhod'&&r&&r.type==='reload'){V=godno(s);zhiv()}}
 ST=put_(V);risuy();sver();
 /* рисунки текущей темы и начальных страниц – заранее, чтобы не мигали */
 if(!ODIN)setTimeout(()=>[...D.sp.map(x=>'t'+x.n+'.webp'),...[D.T[tekT()]].filter(Boolean).flatMap(t=>[t.tr+'.webp',...t.sh.map(x=>x.r+'.webp')])].forEach(f=>{const i=new Image;i.src=img(f)}),300);
