@@ -15,18 +15,20 @@
 <link rel="apple-touch-icon" href="i/znak-180.png">
 <style>#vest{opacity:0}/* пустая плашка сообщений не мелькает, пока подключается app.css */</style>
 </head>
-<body data-ver="755bb6b2e6">
+<body data-ver="877195103c">
 <header id="verh"></header>
 <main id="ekran" tabindex="-1"></main>
 <nav id="niz" aria-label="Разделы"></nav>
 <div id="list" hidden></div>
 <div id="vest" role="status" aria-live="polite"></div>
+<div id="gol" class="skr" role="status" aria-live="polite"></div>
 <script>
 /* загрузка по порядку; оборвалась связь – повтор, пока не получится (иначе остаётся пустой экран) */
-(function z(L,n){if(!L.length)return;var f=L[0],c=/css$/.test(f),e=document.createElement(c?'link':'script'),s=document.getElementById('svz');
+function nad(t){var s=document.createElement('p');s.id='svz';s.style.cssText='position:fixed;left:24px;right:24px;top:40%;text-align:center;font:20px/1.4 sans-serif;color:#1f6b5e';s.textContent=t;document.body.appendChild(s);return s}
+(function z(L,n){if(!L.length){if(!document.body.className)nad('На этом телефоне слишком старая система, курс не открылся. Обновите телефон (на Android – ещё и Chrome) и откройте курс снова.');return}var f=L[0],c=/css$/.test(f),e=document.createElement(c?'link':'script'),s=document.getElementById('svz');
 if(c){e.rel='stylesheet';e.href=f+(n?'?'+n:'')}else e.src=f+(n?'?'+n:'');
 e.onload=function(){if(s)s.remove();z(L.slice(1),0)};
-e.onerror=function(){e.remove();if(!s){s=document.createElement('p');s.id='svz';s.style.cssText='position:fixed;left:24px;right:24px;top:40%;text-align:center;font:20px/1.4 sans-serif;color:#1f6b5e';s.textContent='Связь прервалась. Загружаю ещё раз…';document.body.append(s)}setTimeout(function(){z(L,n+1)},Math.min(n+1,5)*1000)};
+e.onerror=function(){e.remove();if(!s)nad('Связь прервалась. Загружаю ещё раз…');setTimeout(function(){z(L,n+1)},Math.min(n+1,5)*1000)};
 document.head.append(e)})(['app.css','dannye.js','app.js'],0)
 </script>
 </body>

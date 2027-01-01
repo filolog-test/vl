@@ -166,3 +166,5 @@ body.vhod{padding-bottom:0;background:#eef4fb}.vhod #ekran{max-width:none;paddin
 /* резиновый край экрана */
 #rez{position:fixed;z-index:8;height:0;pointer-events:none;background:#c9a86a55;transition:height .35s cubic-bezier(.2,1.5,.4,1)}#rez.ver,#rez.niz{transition:none}#rez.ver{border-radius:0 0 50% 50%/0 0 100% 100%}#rez.niz{border-radius:50% 50% 0 0/100% 100% 0 0}#rez.ver{box-shadow:0 2px 0 #c9a86a80}#rez.niz{box-shadow:0 -2px 0 #c9a86a80}
 .ruk{padding-left:24px;margin:0 0 16px}.ruk li{margin:0 0 10px;overflow-wrap:anywhere}
+/* версия 1.4: номера абзацев темнее (контраст не меньше 4,5), место стрелки на первом экране шага, текст только для программ чтения с экрана, предложения для цитаты – крупнее под палец */
+:root{--ng:#5c6167}.pus{width:44px;flex:none}.skr{position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#list>div:focus{outline:0}.cit button{padding:9px 1px}.cit{line-height:1.9}
